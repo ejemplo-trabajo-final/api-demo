@@ -9,6 +9,10 @@ export function createApp(store = createStore()) {
     res.json({ status: "ok" });
   });
 
+  app.get("/smoke-test", (_req, res) => {
+    res.json({ status: "ok" });
+  });
+
   app.get("/items", (_req, res) => {
     res.json(store.list());
   });

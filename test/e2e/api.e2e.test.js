@@ -25,6 +25,12 @@ describe("API e2e", () => {
     assert.deepEqual(await response.json(), { status: "ok" });
   });
 
+  it("GET /smoke-test responde ok", async () => {
+    const response = await fetch(`${baseUrl}/smoke-test`);
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), { status: "ok" });
+  });
+
   it("GET /items devuelve la lista vacía", async () => {
     const response = await fetch(`${baseUrl}/items`);
     assert.equal(response.status, 200);
