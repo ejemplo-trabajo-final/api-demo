@@ -1,0 +1,28 @@
+name: CI Pipeline for API Demo
+
+on:
+  push:
+    branches:
+      - main
+    workflow_dispatch: #SOLO PARA DESARROLLO 
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit-test:
+    permissions:
+      contents: read
+    uses: ejemplo-trabajo-final/ci-central/.github/workflows/node.test.yml@main
+    with:
+      node-version: "22"
+      unit-test: "test/unit/*.test.js" #Recomendación coloralo siempre, aunque exista un default.
+
+  e2e-test:
+    permissions:
+      contents: read
+    uses: ejemplo-trabajo-final/ci-central/.github/workflows/node.e2e.yml@main
+    with:
+      node-version: "22"
+      e2e-script: "test:e2e" #Recomendación coloralo siempre, aunque exista un default.
