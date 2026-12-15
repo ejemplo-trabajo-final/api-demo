@@ -26,3 +26,15 @@ jobs:
     with:
       node-version: "22"
       e2e-script: "test:e2e" #Recomendación coloralo siempre, aunque exista un default.
+
+  docker-build-ghcr:
+    needs: [unit-test, e2e-test]
+    permissions:
+      contents: read
+      packages: write
+    uses: ejemplo-trabajo-final/ci-central/.github/workflows/docker.ghcr.yml@main
+    with:
+      smoke-port: "3000"
+      health-path: "/health"
+      smoke-path: "/smoke-test"
+    secrets: inherit
