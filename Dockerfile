@@ -21,4 +21,4 @@ COPY --from=builder /app/src ./src
 COPY package.json package-lock.json ./
 USER node
 EXPOSE 3000
-CMD ["node", "src/index.js"]
+CMD ["node", "src/server.js"]
